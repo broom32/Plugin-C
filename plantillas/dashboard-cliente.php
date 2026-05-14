@@ -53,7 +53,7 @@ $logo_svg = '<svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="
             <a href="?view=menus"
                class="cc-sidebar-item <?php echo $view === 'menus' ? 'active' : ''; ?>">
                 <span class="cc-sidebar-dot"></span>
-                Menús disponibles
+                Tus Menús disponibles
             </a>
 
             <a href="?view=mis-menus"
