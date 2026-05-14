@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MyCatering
  * Description: Gestión de ingredientes/alérgenos, platos, menús y pedidos con roles Catering/Cliente. Incluye página de inicio con login y registro.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: 2º DAW - 
  * Text Domain: catering-clientes
  * Update URI: https://github.com/broom32/Plugin-C
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('CC_PLUGIN_VERSION', '2.0.0');
+define('CC_PLUGIN_VERSION', '2.0.1');
 define('CC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('CC_PLUGIN_URL', plugin_dir_url(__FILE__));
 
