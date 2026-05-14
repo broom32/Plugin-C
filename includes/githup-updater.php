@@ -30,7 +30,7 @@ class MyCatering_GitHub_Updater {
             "https://api.github.com/repos/{$this->github_repo}/releases/latest",
             [
                 'headers' => [
-                    'Accept' => 'application/vnd.github+json'
+                    'Accept' => 'application/vnd.github+json',
                     'User-Agent' => 'WordPress/MyCatering'
                 ]
             ]
@@ -55,7 +55,10 @@ class MyCatering_GitHub_Updater {
             $plugin->slug = dirname($this->plugin_slug);
             $plugin->plugin = $this->plugin_slug;
             $plugin->new_version = $latest_version;
-            $plugin->package = $response->download_link = "https://github.com/{$this->github_repo}/releases/download/{$release->tag_name}/mycatering.zip";
+
+            $plugin->package =
+                "https://github.com/{$this->github_repo}/releases/download/{$response->tag_name}/mycatering.zip";
+
             $plugin->url = $response->html_url;
 
             $transient->response[$this->plugin_slug] = $plugin;
@@ -64,21 +67,21 @@ class MyCatering_GitHub_Updater {
         return $transient;
     }
 
-    public function plugin_info($false, $action, $response) {
+    public function plugin_info($false, $action, $args) {
 
         if ($action !== 'plugin_information') {
             return false;
         }
 
-        if ($response->slug !== dirname($this->plugin_slug)) {
+        if ($args->slug !== dirname($this->plugin_slug)) {
             return false;
         }
 
         $request = wp_remote_get(
-            "https://api.github.com/repos/{$this->github_repo}/releases/latest"
-                [
+            "https://api.github.com/repos/{$this->github_repo}/releases/latest",
+            [
                 'headers' => [
-                    'Accept' => 'application/vnd.github+json'
+                    'Accept' => 'application/vnd.github+json',
                     'User-Agent' => 'WordPress/MyCatering'
                 ]
             ]
@@ -97,7 +100,10 @@ class MyCatering_GitHub_Updater {
         $response->version = ltrim($release->tag_name, 'v');
         $response->author = 'broom32';
         $response->homepage = $release->html_url;
-        $response->download_link = $response->download_link = "https://github.com/{$this->github_repo}/releases/download/{$release->tag_name}/mycatering.zip";
+
+        $response->download_link =
+            "https://github.com/{$this->github_repo}/releases/download/{$release->tag_name}/mycatering.zip";
+
         $response->sections = [
             'description' => 'Plugin de catering',
             'changelog' => $release->body
